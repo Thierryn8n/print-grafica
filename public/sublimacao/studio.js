@@ -163,6 +163,11 @@ if(order){
     if(!response.ok)throw Error(saved.error);
     $('players').value=(saved.players||[]).map(p=>[p.size||'',p.name||'',p.number||''].join(';')).join('\n');
     if(saved.project){
+      if(saved.project.reference?.startsWith('data:image/png;base64,')){
+        const image=new Image();image.src=saved.project.reference;await image.decode();reference=await createImageBitmap(image);
+        const scale=Math.min(1,720/reference.width,520/reference.height);canvas.width=Math.max(1,Math.round(reference.width*scale));canvas.height=Math.max(1,Math.round(reference.height*scale));
+        selection=saved.project.selection||[0,0,canvas.width,canvas.height];draw();
+      }
       $('players').value=saved.project.players??$('players').value;
       for(const [key,value] of saved.project.templates)templates.set(key,value);
       for(const [key,value] of saved.project.designs)designs.set(key,value);
@@ -175,7 +180,9 @@ if(order){
   $('save').onclick=async()=>{
     $('save').disabled=true;
     try{
-      const body=JSON.stringify({version:1,players:$('players').value,templates:[...templates],designs:[...designs],dpi:$('dpi').value});
+      let source=null;
+      if(reference){const original=document.createElement('canvas');original.width=reference.width;original.height=reference.height;original.getContext('2d').drawImage(reference,0,0);source=original.toDataURL('image/png');}
+      const body=JSON.stringify({version:1,reference:source,selection,players:$('players').value,templates:[...templates],designs:[...designs],dpi:$('dpi').value});
       const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body});
       if(!response.ok)throw Error((await response.json()).error);
       report('Versão salva no pedido.');

@@ -16,8 +16,8 @@ export async function POST(req: NextRequest) {
   const clientToken = req.headers.get("client-token") || req.headers.get("Client-Token")
   const expectedToken = process.env.ZAPI_CLIENT_TOKEN
 
-  if (expectedToken && clientToken !== expectedToken) {
-    console.log("[v0] webhook z-api: token inválido", clientToken?.slice(0, 8))
+  if (!expectedToken || clientToken !== expectedToken) {
+    console.log("[v0] webhook z-api: credencial indisponível ou inválida")
     return NextResponse.json({ error: "Não autorizado" }, { status: 401 })
   }
 

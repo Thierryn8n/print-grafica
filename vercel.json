@@ -1,0 +1,15 @@
+{
+  "framework": "nextjs",
+  "installCommand": "npm ci --legacy-peer-deps --no-audit",
+  "buildCommand": "npm run build",
+  "env": {
+    "NEXT_PUBLIC_SUPABASE_URL": "https://pedlipihmlnxzfjhddnu.supabase.co",
+    "NEXT_PUBLIC_SUPABASE_ANON_KEY": "sb_publishable_GgsH4rG2UFFOGQGrLg_slg_BLuZwIGy"
+  },
+  "build": {
+    "env": {
+      "NEXT_PUBLIC_SUPABASE_URL": "https://pedlipihmlnxzfjhddnu.supabase.co",
+      "NEXT_PUBLIC_SUPABASE_ANON_KEY": "sb_publishable_GgsH4rG2UFFOGQGrLg_slg_BLuZwIGy"
+    }
+  }
+}

@@ -8,6 +8,21 @@ import { createClient } from "@/lib/supabase/client"
 import type { Profile } from "@/lib/types"
 import {
   LayoutDashboard,
+  Boxes,
+  Clock,
+  Columns3,
+  Contact,
+  DollarSign,
+  Factory,
+  FilePlus,
+  Fingerprint,
+  FolderOpen,
+  KeyRound,
+  MapPin,
+  Palette,
+  Scissors,
+  Tv,
+
   Package,
   Users,
   Kanban,

@@ -163,6 +163,7 @@ export default function DesignerDashboardPage() {
                     </div>
                   </div>
                   <div className="text-right flex-shrink-0 ml-2">
+                    <a className="block text-xs underline mb-1" href={`/sublimacao/index.html#pedido=${encodeURIComponent(order.id)}`}>Estúdio de sublimação</a>
                     <span className="text-xs px-2 py-1 rounded-full bg-primary/10 text-primary">
                       {ORDER_STATUS_LABELS[order.status]}
                     </span>

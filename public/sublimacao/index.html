@@ -1,0 +1,15 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estúdio de sublimação · Print Gráfica</title><link rel="stylesheet" href="studio.css">
+<main><header><small>PRINT GRÁFICA</small><h1>Estúdio de sublimação</h1><p id="order"></p><button id="save" hidden>Salvar versão no pedido</button></header>
+<fieldset><legend>1 · Referência do cliente</legend>
+<label>Imagem em PNG, JPEG ou WebP <input id="ref" type="file" accept="image/png,image/jpeg,image/webp"></label>
+<label>Aplicar na peça <select id="part"></select></label>
+<p>Arraste sobre a imagem para selecionar a estampa plana desta peça. Use outra foto para os lados ocultos. O recorte mantém a proporção e preenche o molde pelo centro.</p>
+<button id="suggest">Sugerir recorte com NVIDIA</button><canvas id="source" width="540" height="160" aria-label="Seleção da estampa"></canvas>
+<label>Acabamento <select id="mode"><option value="photo">Preservar detalhes da imagem</option><option value="trace">Vetorizar com VTracer</option><option value="stripes">Listras vetoriais cloPRO</option><option value="linear">Degradê vetorial cloPRO</option><option value="solid">Cor sólida cloPRO</option></select></label>
+<button id="apply">Aplicar seleção à peça</button><p id="assigned"></p></fieldset>
+<fieldset><legend>2 · Moldes da confecção</legend><p>Importe um SVG por peça e tamanho, com um único contorno fechado em path, prancheta ajustada à peça e largura e altura em mm ou cm. Inclua a sangria no molde. Exemplo de nome <b>M__frente.svg</b>.</p><p id="names"></p>
+<label>Adicionar moldes SVG <input id="files" type="file" accept=".svg" multiple></label><ul id="list"></ul></fieldset>
+<fieldset><legend>3 · Arquivos para impressão</legend><label>Resolução <select id="dpi"><option>300</option><option>200</option><option>150</option></select> dpi</label>
+<label>Nomes e números nas costas, um por linha (tamanho;nome;número)<br><textarea id="players" rows="3" placeholder="M;Thierry;10"></textarea></label><p>O ZIP contém SVG e PNG transparente por tamanho e peça. Confira as prévias e imprima a 100% no RIP, usando as medidas do manifesto.</p>
+<button id="download">Gerar ZIP por tamanho</button></fieldset><p id="msg" role="status" aria-live="polite"></p></main><script type="module" src="studio.js"></script></html>

@@ -190,6 +190,7 @@ export function OrderModal({ order, open, onClose }: OrderModalProps) {
             <div>
               <DialogTitle className="text-2xl font-bold">{order.clientName}</DialogTitle>
               <p className="text-muted-foreground">{order.teamName}</p>
+              <a className="text-sm underline" href={`/sublimacao/index.html#pedido=${encodeURIComponent(order.id)}`}>Estúdio de sublimação</a>
             </div>
             <div className="flex items-center gap-2">
               <Badge className={cn(priorityColors[order.priority])}>
